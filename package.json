@@ -10,5 +10,12 @@
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^35.0.0"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "^20.1.0",
+		"@wordpress/blocks": "^17.2.0",
+		"@wordpress/components": "^45.0.0",
+		"@wordpress/i18n": "^7.2.0",
+		"@wordpress/server-side-render": "^7.2.0"
 	}
 }

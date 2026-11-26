@@ -11,6 +11,8 @@ if( ! class_exists('CC_Shortcode')){
 
         function cc_shortcode_render($atts){
 
+            wp_enqueue_style( generate_block_asset_handle( 'central-de-contatos/lista-contatos', 'style' ) );
+
 
             $atts = shortcode_atts(
                 [   
@@ -18,6 +20,7 @@ if( ! class_exists('CC_Shortcode')){
                 'ordenacao'     => 'title',
                 'mostrar_email' => true
                 ], $atts, 'cc_contatos');
+
 
             return CC_Lista::render($atts);
 

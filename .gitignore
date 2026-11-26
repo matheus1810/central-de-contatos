@@ -36,6 +36,7 @@ node_modules/
 # htaccess
 /.htaccess
 
+*.map
 # All plugins
 #
 # Note: If you wish to whitelist plugins,

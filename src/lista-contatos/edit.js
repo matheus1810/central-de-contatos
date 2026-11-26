@@ -18,7 +18,7 @@ import {
 	ToggleControl,
 } from '@wordpress/components';
 
-import { ServerSideRender } from '@wordpress/server-side-render'
+import { ServerSideRender } from '@wordpress/server-side-render';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -33,6 +33,10 @@ import './editor.scss';
  * editor. This represents what the editor will render when the block is used.
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-edit-save/#edit
+ *
+ * @param {Object}   props               Propriedades que o editor entrega ao bloco.
+ * @param {Object}   props.attributes    Valores atuais dos atributos.
+ * @param {Function} props.setAttributes Grava atributos e redesenha o bloco.
  *
  * @return {Element} Element to render.
  */
@@ -57,17 +61,23 @@ export default function Edit( { attributes, setAttributes } ) {
 						value={ attributes.ordenacao }
 						options={ [
 							{
-								label: __( 'Titulo', 'central-de-contatos' ),
+								label: __( 'Título', 'central-de-contatos' ),
 								value: 'title',
 							},
-							{ label: 'date', value: 'date' },
+							{
+								label: __(
+									'Mais recentes',
+									'central-de-contatos'
+								),
+								value: 'date',
+							},
 						] }
 						onChange={ ( valor ) =>
 							setAttributes( { ordenacao: valor } )
 						}
 					/>
 					<ToggleControl
-						label={ __( 'Mostrar Email', 'central-de-contatos' ) }
+						label={ __( 'Mostrar e-mail', 'central-de-contatos' ) }
 						checked={ attributes.mostrar_email }
 						onChange={ ( valor ) =>
 							setAttributes( { mostrar_email: valor } )
@@ -77,9 +87,9 @@ export default function Edit( { attributes, setAttributes } ) {
 			</InspectorControls>
 			<div { ...useBlockProps() }>
 				<ServerSideRender
-				block="central-de-contatos/lista-contatos"
-				attributes={ attributes }
-				skipBlockSupportAttributes
+					block="central-de-contatos/lista-contatos"
+					attributes={ attributes }
+					skipBlockSupportAttributes
 				/>
 			</div>
 		</>

@@ -1,9 +1,10 @@
-.wp-block-central-de-contatos-lista-contatos {
+.cc-contatos{
 	color: #463e3e;
 
 	
 	.cc-contato {
 		margin-bottom: 1.5em;
+		
 	}
 
 	.cc-contato__nome {
@@ -21,7 +22,7 @@
 		}
 	}
 
-	.cc-contatos--vazio {
+	&--vazio {
 		font-style: italic;
 	}
 }
