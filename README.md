@@ -106,7 +106,6 @@ No bloco e no shortcode, o telefone aparece como link para ligação (`tel:`) e 
 
 ### 4. Estilize a lista
 
-O bloco e o shortcode usam as mesmas classes. Use-as no CSS do tema para personalizar a lista. Para ajustar a cor de texto que o plugin aplica à lista, use `.cc-contatos`.
 
 | Classe | Elemento |
 | --- | --- |
