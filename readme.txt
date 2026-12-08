@@ -4,7 +4,7 @@ Tags: contatos, cpt, shortcode, bloco
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 
 Cadastro de contatos no WordPress com exibição pelo bloco Lista de Contatos ou pelo shortcode [cc_contatos].

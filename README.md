@@ -18,7 +18,7 @@ Ideal para criar uma página com contatos de uma equipe, empresas parceiras ou p
 - WordPress 6.8 ou superior. O registro do bloco usa `wp_register_block_types_from_metadata_collection()`, disponível a partir dessa versão.
 - PHP 8.0 ou superior.
 
-A versão atual do plugin é **1.1.0**.
+A versão atual do plugin é **1.2.0**.
 
 ## Instalação
 
