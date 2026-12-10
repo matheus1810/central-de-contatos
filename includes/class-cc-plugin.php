@@ -25,6 +25,8 @@ if (! class_exists("CC_Plugin")) {
             require_once CC_PATH . 'includes/class-cc-blocks.php';
             new CC_Blocks;
 
+            require_once CC_PATH . 'includes/class-cc-rest.php';
+            new CC_Rest;
 
         }
 
