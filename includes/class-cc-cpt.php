@@ -25,7 +25,7 @@ if ( ! class_exists( 'CC_Cpt' ) ) {
                     ),
                     'public'       => false,
                     'show_ui'      => true,
-                    'show_in_rest' => true,
+                    'show_in_rest' => false,
                     'menu_icon'    => 'dashicons-id',
                     'supports'     => array( 'title' ),
                 )
