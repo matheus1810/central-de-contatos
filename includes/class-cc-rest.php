@@ -16,7 +16,7 @@ if( ! class_exists('CC_Rest')){
             array(
                 'methods'             => WP_REST_Server::READABLE,
                 'callback'            => [$this, 'listar'],
-                'permission_callback' => '__return_true', //Provisório para seção 2
+                'permission_callback' => [$this, 'pode_listar'],
 
             )
         );
@@ -25,8 +25,21 @@ if( ! class_exists('CC_Rest')){
 
     public function listar( WP_REST_Request $request){
 
-        
         return rest_ensure_response(CC_Lista::consultar());
+
+    }
+
+    public function pode_listar(){
+        
+        if( ! current_user_can('edit_posts')){
+            return new WP_Error(
+                    'cc_sem_permissao',
+                    __( 'Usuário sem premissão', 'central-de-contatos' ),
+                    array( 'status' => rest_authorization_required_code() )
+                );
+        }
+
+        return true;
 
     }
 
