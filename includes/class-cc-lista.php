@@ -55,8 +55,8 @@ if ( ! class_exists( 'CC_Lista' ) ) {
         {
 
            $args = wp_parse_args( $args, array(
-            'quantidade' => -1,
-            'ordenacao'  => 'title',
+                'quantidade' => -1,
+                'ordenacao'  => 'title',
             ) );
 
             $quantidade = (int) $args['quantidade'];
