@@ -17,13 +17,32 @@ if ( ! class_exists( 'CC_Rest' ) ) {
                     'methods'             => WP_REST_Server::READABLE,
                     'callback'            => [$this, 'listar'],
                     'permission_callback' => [$this, 'pode_listar'],
+                    'args'                => array(
+                        'quantidade' => array(
+                            'type'        => 'integer',
+                            'default'     => 5,
+                            'minimum'     => 1,
+                            'maximum'     => 50,
+                            'description' => __( 'Quantidade de contatos da lista', 'central-de-contatos' ),
+                        ),
+                        'ordenacao'  => array(
+                            'type'        => 'string',
+                            'default'     => 'title',
+                            'enum'        => array( 'title', 'date' ),
+                            'description' => __( 'Ordenação da lista de contatos', 'central-de-contatos' ),
+                        ),
+                    ),
                 )
             );
         }
 
         public function listar( WP_REST_Request $request ) {
+            $params = array(
+                'quantidade' => $request->get_param( 'quantidade' ),
+                'ordenacao'  => $request->get_param( 'ordenacao' ),
+            );
 
-            return rest_ensure_response( CC_Lista::consultar() );
+            return rest_ensure_response( CC_Lista::consultar( $params ) );
 
         }
 
