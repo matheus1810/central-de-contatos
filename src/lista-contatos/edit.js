@@ -19,6 +19,7 @@ import {
 } from '@wordpress/components';
 
 import { ServerSideRender } from '@wordpress/server-side-render';
+import PainelContatos from './painel-contatos';
 
 /**
  * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
@@ -84,6 +85,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						}
 					/>
 				</PanelBody>
+				<PainelContatos
+					quantidade={ attributes.quantidade }
+					ordenacao={ attributes.ordenacao }
+				/>
 			</InspectorControls>
 			<div { ...useBlockProps() }>
 				<ServerSideRender
